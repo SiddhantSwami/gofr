@@ -264,6 +264,12 @@ func (c *Container) registerFrameworkMetrics() {
 	c.Metrics().NewCounter("app_pubsub_publish_success_count", "Number of successful publish operations.")
 	c.Metrics().NewCounter("app_pubsub_subscribe_total_count", "Number of total subscribe operations.")
 	c.Metrics().NewCounter("app_pubsub_subscribe_success_count", "Number of successful subscribe operations.")
+
+	{ // WebSocket metrics
+		c.Metrics().NewUpDownCounter("app_websocket_active_connections", "Number of active WebSocket connections.")
+		c.Metrics().NewCounter("app_websocket_messages_received", "Total number of WebSocket messages received.")
+		c.Metrics().NewCounter("app_websocket_messages_sent", "Total number of WebSocket messages sent.")
+	}
 }
 
 func (c *Container) GetAppName() string {

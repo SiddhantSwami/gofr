@@ -23,6 +23,13 @@ type Connection struct {
 
 	// Mutex to prevent race conditions on write operations
 	writeMutex sync.Mutex
+	reqCtx     context.Context
+}
+
+// NewConnection creates a new WebSocket Connection wrapping the given gorilla websocket connection,
+// propagating the HTTP request context for tracing and cancellation.
+func NewConnection(conn *websocket.Conn, ctx context.Context) *Connection {
+	return &Connection{Conn: conn, reqCtx: ctx}
 }
 
 // ErrorConnection is the connection error that occurs when websocket connection cannot be established.
@@ -52,8 +59,11 @@ func NewWSUpgrader(opts ...Options) *WSUpgrader {
 	}
 }
 
-func (*Connection) Context() context.Context {
-	return context.TODO() // Implement proper context handling if needed
+func (w *Connection) Context() context.Context {
+	if w.reqCtx != nil {
+		return w.reqCtx
+	}
+	return context.Background()
 }
 
 func (*Connection) Param(_ string) string {

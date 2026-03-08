@@ -469,9 +469,18 @@ func TestContainer_registerFrameworkMetrics_RegistersExpectedMetrics(t *testing.
 		"app_pubsub_subscribe_total_count",
 		"app_pubsub_subscribe_success_count",
 		"app_http_retry_count",
+		"app_websocket_messages_received",
+		"app_websocket_messages_sent",
 	}
 	for _, counter := range counters {
 		mockMetrics.EXPECT().NewCounter(counter, gomock.Any()).Times(1)
+	}
+
+	upDownCounters := []string{
+		"app_websocket_active_connections",
+	}
+	for _, udc := range upDownCounters {
+		mockMetrics.EXPECT().NewUpDownCounter(udc, gomock.Any()).Times(1)
 	}
 
 	httpBuckets := []float64{.001, .003, .005, .01, .02, .03, .05, .1, .2, .3, .5, .75, 1, 2, 3, 5, 10, 30}
